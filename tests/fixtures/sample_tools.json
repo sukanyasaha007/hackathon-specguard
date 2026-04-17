@@ -1,0 +1,33 @@
+[
+  {
+    "name": "search_knowledge_base",
+    "description": "Search product documentation",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {"type": "string"}
+      }
+    }
+  },
+  {
+    "name": "create_ticket",
+    "description": "Create a support ticket",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "title": {"type": "string"},
+        "description": {"type": "string"}
+      }
+    }
+  },
+  {
+    "name": "escalate_to_human",
+    "description": "Escalate to human agent",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "reason": {"type": "string"}
+      }
+    }
+  }
+]
