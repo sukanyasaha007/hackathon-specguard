@@ -3,7 +3,7 @@
 ## Foundation
 - [x] Create project directory structure (`src/specguard/`, `docs/`, `tests/fixtures/`)
 - [x] Write `requirements.txt` with pinned dependencies
-- [x] Create Python 3.9 virtual environment (`/home/ukasahct/specguard_venv39`)
+- [x] Create Python 3.9 virtual environment
 - [x] Install deps: anthropic, chromadb, sentence-transformers, langgraph, langchain-text-splitters, streamlit, pydantic, python-dotenv, pyyaml
 - [x] Write `.env.example`
 
@@ -19,18 +19,18 @@
 ## RAG Module
 - [x] `src/specguard/rag/ingestor.py` — SpecIngestor (chromadb + RecursiveCharacterTextSplitter)
 - [x] `src/specguard/rag/retriever.py` — SpecRetriever (chromadb query + sentence-transformers)
-- [ ] Smoke test: ingest sample spec, query it, verify results
+- [x] Smoke test: ingest sample spec, query it, verify results (`tests/test_pipeline.py`)
 
 ## AST Analysis
 - [x] `src/specguard/ast_analysis/python_analyzer.py` — PythonAnalyzer (stdlib ast), extract_zip_python_files()
-- [ ] Smoke test: parse sample_agent_code.py, verify entity extraction
+- [x] Smoke test: parse sample_agent_code.py, verify entity extraction (`tests/test_pipeline.py`)
 
 ## LangGraph Pipeline
 - [x] `src/specguard/nodes/spec_quality.py` — Phase 1 node with SYSTEM_PROMPT + JSON parse
 - [x] `src/specguard/nodes/drift_detector.py` — Phase 2 node with AST + RAG + Claude
 - [x] `src/specguard/nodes/eval_coverage.py` — Phase 3 node with test extraction + Claude
 - [x] `src/specguard/graph.py` — StateGraph, conditional routing, run_pipeline()
-- [ ] End-to-end test: run all 3 phases with fixtures, verify report output
+- [x] End-to-end test: run all 3 phases with fixtures, verify report output (LLM stubbed, `tests/test_pipeline.py`)
 
 ## Streamlit UI
 - [x] `src/specguard/ui/app.py` — 4-tab layout (Spec Quality, Drift, Eval, Dashboard)
@@ -39,14 +39,14 @@
 - [x] Phase 3 tab: acceptance criteria textarea, test file upload, coverage matrix
 - [x] Summary Dashboard: metric cards, download button
 - [x] Sidebar: API key input, agent name, phase checkboxes, run button
-- [ ] Launch and verify UI renders without errors
+- [x] Launch and verify UI renders without errors
 - [ ] Test golden path: Phase 1 with sample fixtures
 
 ## Test Fixtures
 - [x] `tests/fixtures/sample_system_prompt.txt`
 - [x] `tests/fixtures/sample_tools.json`
 - [x] `tests/fixtures/sample_agent_code.py`
-- [ ] Create `tests/fixtures/sample_tests.py` (test functions for Phase 3)
+- [x] Create `tests/fixtures/sample_tests.py` (test functions for Phase 3)
 - [ ] Zip `sample_agent_code.py` for Phase 2 upload testing
 
 ## Hackathon Artifacts
@@ -54,10 +54,11 @@
 - [x] `docs/prd.md`
 - [x] `docs/technical_spec.md`
 - [x] `docs/build_checklist.md` (this file)
-- [ ] Write README.md with setup instructions and screenshots
+- [x] Write README.md with setup instructions
+- [ ] Add screenshots to README
 
 ## Submission Prep
-- [ ] Initialize git repo, create public GitHub repository
+- [x] Initialize git repo, create public GitHub repository
 - [ ] Verify `streamlit run` works end-to-end with real API key
 - [ ] Record demo screenshot or short video
 - [ ] Write Devpost project description
